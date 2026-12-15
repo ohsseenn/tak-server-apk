@@ -27,8 +27,8 @@ jobs:
 
       - name: Fix Android SDK paths for Buildozer
         run: |
-          sudo mkdir -p $ANDROID_HOME/tools
-          sudo ln -sfn $ANDROID_HOME/cmdline-tools/latest/bin $ANDROID_HOME/tools/bin
+          sudo rm -rf $ANDROID_HOME/tools
+          sudo ln -sfn $ANDROID_HOME/cmdline-tools/latest $ANDROID_HOME/tools
           yes | $ANDROID_HOME/tools/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" "platform-tools"
 
       - name: Build with Buildozer
@@ -42,3 +42,4 @@ jobs:
         with:
           name: tak-server-apk
           path: bin/*.apk
+          
