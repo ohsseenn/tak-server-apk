@@ -1,4 +1,6 @@
 [app]
+android.accept_sdk_license = True
+android.api = 33
 title = TAK Server
 package.name = takserver
 package.domain = org.tak
