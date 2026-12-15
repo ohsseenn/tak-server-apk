@@ -25,9 +25,11 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.33
 
-      - name: Setup Build Tools 33.0.2
+      - name: Fix Android SDK paths for Buildozer
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2"
+          sudo mkdir -p $ANDROID_HOME/tools
+          sudo ln -sfn $ANDROID_HOME/cmdline-tools/latest/bin $ANDROID_HOME/tools/bin
+          yes | $ANDROID_HOME/tools/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" "platform-tools"
 
       - name: Build with Buildozer
         env:
@@ -40,4 +42,3 @@ jobs:
         with:
           name: tak-server-apk
           path: bin/*.apk
-          
