@@ -5,7 +5,7 @@ package.domain = org.tak
 source.dir = .
 source.include_exts = py
 version = 1.0
-requirements = python3,kivy
+requirements = python3==3.11.5,hostpython3==3.11.5,kivy==2.3.0
 orientation = portrait
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
 android.archs = arm64-v8a
